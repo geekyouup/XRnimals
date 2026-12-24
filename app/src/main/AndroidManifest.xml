@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ARCore for Jetpack XR surface detection & anchoring -->
+    <uses-permission android:name="android.permission.SCENE_UNDERSTANDING_COARSE" />
+    <!-- Dual-camera hand tracking on XREAL AURA & Android XR devices -->
+    <uses-permission android:name="android.permission.HAND_TRACKING" />
+    <!-- Head pose tracking for live surface gaze reticle and animal Look-at-Me orientation -->
+    <uses-permission android:name="android.permission.HEAD_TRACKING" />
+
+    <!-- Optional XR features so APK runs on XREAL AURA, XR Emulator, and 2D fallback devices -->
+    <uses-feature
+        android:name="android.hardware.xr.input.hand_tracking"
+        android:required="false" />
+    <uses-feature
+        android:name="androidx.xr.api.spatial"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AuraWildXR">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|density|uiMode"
+            android:exported="true"
+            android:theme="@style/Theme.AuraWildXR">
+
+            <!-- Automatically launch into managed Full Space mode on XREAL AURA & Android XR -->
+            <property
+                android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
+                android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
